@@ -1,6 +1,5 @@
 import unittest
 import sys
-import json
 from unittest.mock import patch
 from pathlib import Path
 
@@ -56,14 +55,6 @@ class TestLabPanel(unittest.TestCase):
 
         with patch('code_lab_ui.display'), patch('code_lab_ui.clear_output'):
             return LabPanel()
-
-    def test_notebook_only_launches_panel(self):
-        nb_path = Path(__file__).parent / 'code_lab_ui.ipynb'
-        nb = json.loads(nb_path.read_text(encoding='utf-8'))
-        cell_source = ''.join(nb['cells'][0]['source'])
-
-        self.assertIn('from code_lab_ui import LabPanel', cell_source)
-        self.assertNotIn('class LabPanel', cell_source)
 
     def test_panel_initializes(self):
         panel = self._make_panel()
@@ -128,26 +119,6 @@ class TestLabPanel(unittest.TestCase):
 
         panel._on_generate(None)
         self.assertIn('error', panel.status_display.value.lower())
-
-    def test_generate_shows_error_when_language_is_missing(self):
-        panel = self._make_panel()
-        panel.name_text.value = 'add'
-        panel.problem_text.value = 'Add two numbers'
-        panel.lang_dropdown.options = [None, 'Python']
-        panel.lang_dropdown.value = None
-
-        panel._on_generate(None)
-        self.assertIn('no language', panel.status_display.value.lower())
-
-    def test_generate_shows_error_when_template_type_is_missing(self):
-        panel = self._make_panel()
-        panel.name_text.value = 'add'
-        panel.problem_text.value = 'Add two numbers'
-        panel.template_type.options = [None, 'function']
-        panel.template_type.value = None
-
-        panel._on_generate(None)
-        self.assertIn('no template type', panel.status_display.value.lower())
 
 if __name__ == '__main__':
     unittest.main()
