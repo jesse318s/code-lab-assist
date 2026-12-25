@@ -289,9 +289,10 @@ private:
     def _get_sql_procedure_template(self, name: str, params: str, desc: str) -> str:
         solution = '-- TODO: Implement solution'
         proc_params = params if params else ''
+        comment = '\n-- '.join(desc.splitlines())
 
         return f'''
--- {desc}
+-- {comment}
 DELIMITER //
 CREATE PROCEDURE {name}({proc_params})
 BEGIN
