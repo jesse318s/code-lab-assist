@@ -77,9 +77,11 @@ class {name}:
     
     def __init__{init_params}:
         {solution}
+        pass
         
     def solve(self):
         {solution}
+        pass
 '''
 
     def _get_java_function_template(self, name: str, params: str, desc: str) -> str:
