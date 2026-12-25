@@ -5,8 +5,6 @@ from IPython.display import HTML, clear_output, display
 from code_lab_generator import CodeLabGenerator
 
 class LabPanel:
-    """Build and manage the code lab generation interface."""
-
     def __init__(self):
         self.code_lab_generator = CodeLabGenerator()
 
