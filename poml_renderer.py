@@ -23,6 +23,10 @@ def main():
 
     try:
         messages = poml.poml(prompt_file, context=context)
+
+        if not isinstance(messages, list):
+            raise TypeError(f"Expected list of messages, got {type(messages).__name__}")
+
         rendered_content = "\n".join([msg['content'] for msg in messages])
 
         print(rendered_content)
