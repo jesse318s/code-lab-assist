@@ -100,17 +100,12 @@ class LabPanel:
             self.lang_dropdown,
             self.template_type,
             self.name_text,
+            self.problem_text,
             self.params_text,
             self.generate_btn,
         ]:
             widget.layout = layout_style
 
-        self.problem_text.layout = widgets.Layout(
-            width="90%",
-            height="100px",
-            margin="10px",
-            border="1px solid #fff",
-        )
         self.container.layout = container_layout
 
         display(HTML(style))
